@@ -4,3 +4,4 @@ librosa
 soundfile
 noisereduce
 gradio
+coqui-tts[codec]
