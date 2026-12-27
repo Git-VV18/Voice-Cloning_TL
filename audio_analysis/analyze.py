@@ -60,9 +60,9 @@ def plot_mel(mel_db, sr, ax, title="Mel-spectrogram"):
 
 def voice_stats(y, sr):
     """Median pitch (Hz) and average spectral centroid (a rough 'brightness' of timbre)."""
-    f0 = librosa.yin(y, fmin=65, fmax=400, sr=sr)
+    f0, _, _ = librosa.pyin(y, fmin=65, fmax=400, sr=sr)  
     centroid = librosa.feature.spectral_centroid(y=y, sr=sr)
-    return {"median_pitch_hz": round(float(np.median(f0)), 1),
+    return {"median_pitch_hz": round(float(np.nanmedian(f0)), 1),
             "mean_centroid_hz": round(float(centroid.mean()), 1)}
 
 
